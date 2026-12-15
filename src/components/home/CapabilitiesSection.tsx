@@ -71,7 +71,7 @@ export function CapabilitiesSection() {
                 </div>
 
                 {/* 3D Animated Shield Visual */}
-                <div className="mt-6 h-48 w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70">
+                <div className="relative mt-6 h-48 w-full min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70">
                   <CyberShieldCanvas />
                 </div>
 
@@ -126,7 +126,7 @@ export function CapabilitiesSection() {
                 </div>
 
                 {/* 3D Animated Neural Network Visual */}
-                <div className="mt-6 h-48 w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70">
+                <div className="relative mt-6 h-48 w-full min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70">
                   <NeuralNetworkCanvas />
                 </div>
 
