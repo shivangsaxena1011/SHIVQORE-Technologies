@@ -58,8 +58,8 @@ export function CapabilitiesSection() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           {/* CARD A: CYBERSECURITY & DIGITAL SAFETY */}
-          <Reveal delay={0.05}>
-            <article className="group flex h-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 p-7 transition-all duration-300 hover:border-[#25C8F5]/45 sm:p-9">
+          <Reveal delay={0.05} className="min-w-0">
+            <article className="group flex h-full min-w-0 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 p-5 transition-all duration-300 hover:border-[#25C8F5]/45 sm:p-9">
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#25C8F5]/25 bg-[#25C8F5]/10 px-3 py-1.5 text-[#25C8F5]">
@@ -113,8 +113,8 @@ export function CapabilitiesSection() {
           </Reveal>
 
           {/* CARD B: AI RESEARCH & PRODUCT STUDIO */}
-          <Reveal delay={0.12}>
-            <article className="group flex h-full flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 p-7 transition-all duration-300 hover:border-[#9168F5]/45 sm:p-9">
+          <Reveal delay={0.12} className="min-w-0">
+            <article className="group flex h-full min-w-0 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 p-5 transition-all duration-300 hover:border-[#9168F5]/45 sm:p-9">
               <div>
                 <div className="flex items-center justify-between gap-4">
                   <div className="inline-flex items-center gap-2.5 rounded-xl border border-[#9168F5]/25 bg-[#9168F5]/10 px-3 py-1.5 text-[#9168F5]">

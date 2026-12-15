@@ -55,7 +55,7 @@ function CyberShieldMesh() {
       <pointLight position={[3, 3, 3]} intensity={2.2} color="#25C8F5" />
 
       <Float speed={1.8} rotationIntensity={0.2} floatIntensity={0.3}>
-        <group ref={groupRef}>
+        <group ref={groupRef} scale={0.84}>
           {/* Chamfered Dark Titanium Shield Body */}
           <mesh position={[0, 0, -0.07]}>
             <extrudeGeometry

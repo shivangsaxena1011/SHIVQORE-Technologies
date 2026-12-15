@@ -54,7 +54,7 @@ export function IntelligenceSphereCanvas({
   return (
     <Canvas
       dpr={isMobile ? [1, 1.25] : [1, 1.75]}
-      camera={{ position: [0, 0, 6.2], fov: 42 }}
+      camera={{ position: [0, 0, isMobile ? 6.7 : 6.2], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       className="h-full w-full"
     >

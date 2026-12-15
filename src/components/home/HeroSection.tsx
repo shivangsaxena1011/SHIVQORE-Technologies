@@ -88,10 +88,10 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
         {/* LEFT COLUMN */}
-        <div className="flex flex-col items-start lg:col-span-6">
+        <div className="flex min-w-0 flex-col items-start lg:col-span-6">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-glow)] bg-[var(--bg-card)]/80 px-3.5 py-1.5 backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-[#25C8F5]" aria-hidden="true" />
-            <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] text-[#A8F0FF]">
+            <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--accent-blue)] sm:text-[11px] sm:tracking-[0.18em]">
               {siteConfig.eyebrow}
             </span>
           </div>
@@ -151,7 +151,7 @@ export function HeroSection() {
         </div>
 
         {/* RIGHT COLUMN — 3D Intelligence Sphere */}
-        <div className="relative h-[380px] w-full sm:h-[460px] lg:col-span-6 lg:h-[540px]">
+        <div className="relative h-[320px] w-full min-w-0 sm:h-[440px] lg:col-span-6 lg:h-[540px]">
           <IntelligenceSphereCanvas scrollProgressRef={scrollProgressRef} />
 
           {/* Decorative Architectural Labels (Explicitly non-telemetry) */}
