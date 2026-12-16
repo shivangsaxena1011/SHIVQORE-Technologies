@@ -18,6 +18,7 @@ async function ContactFormWithParams({
   const params = await searchParams;
   return (
     <ContactForm
+      key={`${params.service ?? ""}-${params.topic ?? ""}`}
       initialService={params.service}
       initialTopic={params.topic}
     />

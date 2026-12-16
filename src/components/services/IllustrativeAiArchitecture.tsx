@@ -21,7 +21,7 @@ export function IllustrativeAiArchitecture() {
             Conceptual Organizational AI Flow
           </h2>
         </div>
-        <span className="rounded-full border border-[#9168F5]/30 bg-[#9168F5]/10 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider text-[#A8F0FF]">
+        <span className="rounded-full border border-[#9168F5]/30 bg-[#9168F5]/10 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--accent-violet)]">
           Static Blueprint • No Live Inference
         </span>
       </div>

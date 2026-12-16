@@ -26,7 +26,7 @@ export function ConceptsSection() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full border border-[#25C8F5]/30 bg-[#25C8F5]/10 px-2.5 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8F0FF]">
+                    <span className="rounded-full border border-[#25C8F5]/30 bg-[#25C8F5]/10 px-2.5 py-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--accent-blue)]">
                       {concept.badge}
                     </span>
                     <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">

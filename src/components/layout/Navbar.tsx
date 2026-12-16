@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,6 +9,11 @@ import { siteConfig } from "@/config/site";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 export function BrandMark({ size = 38 }: { size?: number }) {
+  const uid = useId();
+  const topId = `${uid}-top`;
+  const botId = `${uid}-bot`;
+  const orbitId = `${uid}-orbit`;
+
   return (
     <svg
       width={size}
@@ -20,17 +25,17 @@ export function BrandMark({ size = 38 }: { size?: number }) {
       className="shrink-0"
     >
       <defs>
-        <linearGradient id="shivqore-top" x1="7" y1="6" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+        <linearGradient id={topId} x1="7" y1="6" x2="31" y2="22" gradientUnits="userSpaceOnUse">
           <stop stopColor="#A8F0FF" />
           <stop offset="0.45" stopColor="#25C8F5" />
           <stop offset="1" stopColor="#2563EB" />
         </linearGradient>
-        <linearGradient id="shivqore-bot" x1="10" y1="18" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+        <linearGradient id={botId} x1="10" y1="18" x2="33" y2="34" gradientUnits="userSpaceOnUse">
           <stop stopColor="#25C8F5" />
           <stop offset="0.55" stopColor="#6366F1" />
           <stop offset="1" stopColor="#9168F5" />
         </linearGradient>
-        <linearGradient id="shivqore-orbit" x1="4" y1="30" x2="36" y2="10" gradientUnits="userSpaceOnUse">
+        <linearGradient id={orbitId} x1="4" y1="30" x2="36" y2="10" gradientUnits="userSpaceOnUse">
           <stop stopColor="#25C8F5" />
           <stop offset="0.5" stopColor="#A8F0FF" />
           <stop offset="1" stopColor="#9168F5" />
@@ -44,7 +49,7 @@ export function BrandMark({ size = 38 }: { size?: number }) {
         rx="17.5"
         ry="6.2"
         transform="rotate(-32 20 20)"
-        stroke="url(#shivqore-orbit)"
+        stroke={`url(#${orbitId})`}
         strokeWidth="1.25"
         strokeOpacity="0.88"
       />
@@ -52,7 +57,7 @@ export function BrandMark({ size = 38 }: { size?: number }) {
       {/* Upper isometric S-ribbon */}
       <path
         d="M20 6.5L31 12.8L26.6 15.3L20 11.5L13.8 15.1L23.8 20.8L19.4 23.3L9.2 17.4V12.7L20 6.5Z"
-        fill="url(#shivqore-top)"
+        fill={`url(#${topId})`}
       />
       {/* Upper inner bevel */}
       <path
@@ -64,7 +69,7 @@ export function BrandMark({ size = 38 }: { size?: number }) {
       {/* Lower isometric S-ribbon */}
       <path
         d="M20 33.5L9 27.2L13.4 24.7L20 28.5L26.2 24.9L16.2 19.2L20.6 16.7L30.8 22.6V27.3L20 33.5Z"
-        fill="url(#shivqore-bot)"
+        fill={`url(#${botId})`}
       />
       {/* Lower inner bevel */}
       <path
