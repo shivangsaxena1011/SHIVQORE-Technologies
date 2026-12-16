@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Check, Copy, Info, Mail } from "lucide-react";
 import { contactConfig } from "@/config/contact";
 
@@ -35,7 +36,21 @@ interface FormErrors {
   description?: string;
 }
 
-export function ContactForm({
+export function ContactForm() {
+  const searchParams = useSearchParams();
+  const initialService = searchParams.get("service") ?? undefined;
+  const initialTopic = searchParams.get("topic") ?? undefined;
+
+  return (
+    <ContactFormInner
+      key={`${initialService ?? ""}-${initialTopic ?? ""}`}
+      initialService={initialService}
+      initialTopic={initialTopic}
+    />
+  );
+}
+
+function ContactFormInner({
   initialService,
   initialTopic,
 }: {

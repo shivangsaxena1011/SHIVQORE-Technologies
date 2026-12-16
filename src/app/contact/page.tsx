@@ -10,26 +10,7 @@ export const metadata: Metadata = {
     "Start a conversation with SHIVQORE Technologies regarding cybersecurity reviews, AI research prototypes, or technical consultations.",
 };
 
-async function ContactFormWithParams({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; topic?: string }>;
-}) {
-  const params = await searchParams;
-  return (
-    <ContactForm
-      key={`${params.service ?? ""}-${params.topic ?? ""}`}
-      initialService={params.service}
-      initialTopic={params.topic}
-    />
-  );
-}
-
-export default function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string; topic?: string }>;
-}) {
+export default function ContactPage() {
 
   const channels = [
     {
@@ -85,7 +66,7 @@ export default function ContactPage({
                 <div className="h-[540px] animate-pulse rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/70" />
               }
             >
-              <ContactFormWithParams searchParams={searchParams} />
+              <ContactForm />
             </Suspense>
           </div>
 
