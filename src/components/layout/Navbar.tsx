@@ -8,40 +8,73 @@ import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
-export function BrandMark() {
+export function BrandMark({ size = 38 }: { size?: number }) {
   return (
     <svg
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect
-        x="1.5"
-        y="1.5"
-        width="29"
-        height="29"
-        rx="8"
-        stroke="url(#shivqore-grad)"
-        strokeWidth="1.5"
-        fill="rgba(37,200,245,0.06)"
-      />
-      <path
-        d="M16 6.5L23.5 10.8V21.2L16 25.5L8.5 21.2V10.8L16 6.5Z"
-        stroke="#25C8F5"
-        strokeWidth="1.4"
-      />
-      <circle cx="16" cy="16" r="3" fill="#9168F5" />
-      <path d="M16 6.5V13M16 19V25.5M8.5 10.8L13.5 14.2M18.5 17.8L23.5 21.2" stroke="#A8F0FF" strokeWidth="1.1" strokeOpacity="0.8" />
       <defs>
-        <linearGradient id="shivqore-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+        <linearGradient id="shivqore-top" x1="7" y1="6" x2="31" y2="22" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#A8F0FF" />
+          <stop offset="0.45" stopColor="#25C8F5" />
+          <stop offset="1" stopColor="#2563EB" />
+        </linearGradient>
+        <linearGradient id="shivqore-bot" x1="10" y1="18" x2="33" y2="34" gradientUnits="userSpaceOnUse">
           <stop stopColor="#25C8F5" />
+          <stop offset="0.55" stopColor="#6366F1" />
+          <stop offset="1" stopColor="#9168F5" />
+        </linearGradient>
+        <linearGradient id="shivqore-orbit" x1="4" y1="30" x2="36" y2="10" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#25C8F5" />
+          <stop offset="0.5" stopColor="#A8F0FF" />
           <stop offset="1" stopColor="#9168F5" />
         </linearGradient>
       </defs>
+
+      {/* Tilted orbital ring (back-to-front illusion) */}
+      <ellipse
+        cx="20"
+        cy="20"
+        rx="17.5"
+        ry="6.2"
+        transform="rotate(-32 20 20)"
+        stroke="url(#shivqore-orbit)"
+        strokeWidth="1.25"
+        strokeOpacity="0.88"
+      />
+
+      {/* Upper isometric S-ribbon */}
+      <path
+        d="M20 6.5L31 12.8L26.6 15.3L20 11.5L13.8 15.1L23.8 20.8L19.4 23.3L9.2 17.4V12.7L20 6.5Z"
+        fill="url(#shivqore-top)"
+      />
+      {/* Upper inner bevel */}
+      <path
+        d="M20 11.5L26.6 15.3L26.6 17.8L20 14L13.8 17.5V15.1L20 11.5Z"
+        fill="#0A1936"
+        fillOpacity="0.45"
+      />
+
+      {/* Lower isometric S-ribbon */}
+      <path
+        d="M20 33.5L9 27.2L13.4 24.7L20 28.5L26.2 24.9L16.2 19.2L20.6 16.7L30.8 22.6V27.3L20 33.5Z"
+        fill="url(#shivqore-bot)"
+      />
+      {/* Lower inner bevel */}
+      <path
+        d="M20 28.5L13.4 24.7L13.4 22.2L20 26L26.2 22.5V24.9L20 28.5Z"
+        fill="#0B1124"
+        fillOpacity="0.4"
+      />
+
+      {/* Orbital spark highlight */}
+      <circle cx="32.2" cy="12.3" r="1.4" fill="#A8F0FF" />
     </svg>
   );
 }
@@ -86,11 +119,11 @@ export function Navbar() {
         >
           <BrandMark />
           <div className="flex flex-col">
-            <span className="font-display text-base font-semibold tracking-tight text-[var(--text-primary)]">
-              {siteConfig.name}
+            <span className="font-display text-base font-bold tracking-[0.06em] text-[var(--text-primary)]">
+              SHIV<span className="text-[#25C8F5]">Q</span>ORE
             </span>
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">
-              {siteConfig.parentEcosystem}
+            <span className="font-mono-tech text-[9.5px] uppercase tracking-[0.26em] text-[var(--text-secondary)]">
+              TECHNOLOGIES
             </span>
           </div>
         </Link>

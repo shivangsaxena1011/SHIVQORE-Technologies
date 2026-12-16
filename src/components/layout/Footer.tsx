@@ -29,10 +29,13 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-3">
-              <BrandMark />
+              <BrandMark size={42} />
               <div>
-                <p className="font-display text-lg font-semibold text-[var(--text-primary)]">
-                  {siteConfig.name}
+                <p className="font-display text-lg font-bold tracking-[0.06em] text-[var(--text-primary)]">
+                  SHIV<span className="text-[#25C8F5]">Q</span>ORE{" "}
+                  <span className="font-medium text-[var(--text-secondary)]">
+                    Technologies
+                  </span>
                 </p>
                 <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--accent-blue)]">
                   Part of {siteConfig.parentEcosystem}
