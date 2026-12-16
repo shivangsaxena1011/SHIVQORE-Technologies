@@ -197,7 +197,7 @@ export function IntelligenceSphereScene({
     });
   }, [isMobile]);
 
-  const { basePositions, particleGeo, networkGeo, packetSeeds } = useMemo(() => {
+  const { particleGeo, networkGeo, packetSeeds } = useMemo(() => {
     const base = buildFibonacciSphere(particleCount, 1.92);
     const posArray = new Float32Array(particleCount * 3);
     const colorArray = new Float32Array(particleCount * 3);
@@ -243,7 +243,6 @@ export function IntelligenceSphereScene({
     }));
 
     return {
-      basePositions: base,
       particleGeo: pGeo,
       networkGeo: nGeo,
       packetSeeds: seeds,
@@ -307,15 +306,8 @@ export function IntelligenceSphereScene({
     if (gimbal3Ref.current) gimbal3Ref.current.rotation.y += delta * 0.28;
 
     if (pointsRef.current) {
-      const posAttr = pointsRef.current.geometry.getAttribute(
-        "position"
-      ) as THREE.BufferAttribute;
-      for (let i = 0; i < basePositions.length; i++) {
-        const b = basePositions[i];
-        const wave = 1 + Math.sin(t * 1.2 + i * 0.41) * 0.04;
-        posAttr.setXYZ(i, b.x * wave, b.y * wave, b.z * wave);
-      }
-      posAttr.needsUpdate = true;
+      const breathe = 1 + Math.sin(t * 1.1) * 0.025;
+      pointsRef.current.scale.setScalar(breathe);
     }
 
     if (packetsRef.current) {
@@ -401,20 +393,18 @@ export function IntelligenceSphereScene({
               />
             </mesh>
 
-            {/* Refractive Glass Outer Shell */}
+            {/* Refractive-Look Glass Outer Shell (no expensive transmission FBO pass) */}
             <mesh>
               <icosahedronGeometry args={[1.24, 2]} />
               <meshPhysicalMaterial
                 color="#0E172B"
                 roughness={0.08}
-                metalness={0.15}
-                transmission={0.78}
-                thickness={0.8}
-                ior={1.48}
+                metalness={0.25}
                 clearcoat={1}
-                clearcoatRoughness={0.1}
+                clearcoatRoughness={0.08}
+                envMapIntensity={1.6}
                 transparent
-                opacity={0.55}
+                opacity={0.22}
               />
             </mesh>
 

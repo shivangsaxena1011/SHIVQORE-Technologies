@@ -12,6 +12,7 @@ export const siteConfig = {
     { label: "Cybersecurity", href: "/cybersecurity" },
     { label: "AI Research", href: "/ai-research" },
     { label: "Our Approach", href: "/approach" },
+    { label: "Insights", href: "/insights" },
     { label: "About", href: "/about" },
   ],
   footerLinks: {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { IntelligenceSphereScene } from "./IntelligenceSphereScene";
@@ -28,6 +28,8 @@ export function IntelligenceSphereCanvas({
   scrollProgressRef,
 }: IntelligenceSphereCanvasProps) {
   const { reducedMotion } = useTheme();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false
   );
@@ -44,7 +46,21 @@ export function IntelligenceSphereCanvas({
   useEffect(() => {
     const checkViewport = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener("resize", checkViewport);
-    return () => window.removeEventListener("resize", checkViewport);
+
+    const el = containerRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => setInView(entry.isIntersecting),
+        { rootMargin: "120px" }
+      );
+      observer.observe(el);
+    }
+
+    return () => {
+      window.removeEventListener("resize", checkViewport);
+      observer?.disconnect();
+    };
   }, []);
 
   if (reducedMotion || !webglSupported) {
@@ -52,16 +68,19 @@ export function IntelligenceSphereCanvas({
   }
 
   return (
-    <Canvas
-      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
-      camera={{ position: [0, 0, isMobile ? 6.7 : 6.2], fov: 42 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      className="h-full w-full"
-    >
-      <IntelligenceSphereScene
-        scrollProgressRef={scrollProgressRef}
-        isMobile={isMobile}
-      />
-    </Canvas>
+    <div ref={containerRef} className="h-full w-full">
+      <Canvas
+        frameloop={inView ? "always" : "never"}
+        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+        camera={{ position: [0, 0, isMobile ? 6.7 : 6.2], fov: 42 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        className="h-full w-full"
+      >
+        <IntelligenceSphereScene
+          scrollProgressRef={scrollProgressRef}
+          isMobile={isMobile}
+        />
+      </Canvas>
+    </div>
   );
 }

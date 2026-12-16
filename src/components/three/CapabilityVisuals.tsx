@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
@@ -217,8 +217,30 @@ function NeuralNetworkMesh() {
   );
 }
 
+function useContainerInView(ref: React.RefObject<HTMLDivElement | null>) {
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "120px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return inView;
+}
+
 export function CyberShieldCanvas() {
   const { reducedMotion } = useTheme();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useContainerInView(containerRef);
 
   if (reducedMotion) {
     return (
@@ -229,19 +251,24 @@ export function CyberShieldCanvas() {
   }
 
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 3.8], fov: 40 }}
-      gl={{ antialias: true, alpha: true }}
-      className="h-full w-full"
-    >
-      <CyberShieldMesh />
-    </Canvas>
+    <div ref={containerRef} className="h-full w-full">
+      <Canvas
+        frameloop={inView ? "always" : "never"}
+        dpr={[1, 1.35]}
+        camera={{ position: [0, 0, 3.8], fov: 40 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        className="h-full w-full"
+      >
+        <CyberShieldMesh />
+      </Canvas>
+    </div>
   );
 }
 
 export function NeuralNetworkCanvas() {
   const { reducedMotion } = useTheme();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useContainerInView(containerRef);
 
   if (reducedMotion) {
     return (
@@ -252,13 +279,16 @@ export function NeuralNetworkCanvas() {
   }
 
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 3.8], fov: 40 }}
-      gl={{ antialias: true, alpha: true }}
-      className="h-full w-full"
-    >
-      <NeuralNetworkMesh />
-    </Canvas>
+    <div ref={containerRef} className="h-full w-full">
+      <Canvas
+        frameloop={inView ? "always" : "never"}
+        dpr={[1, 1.35]}
+        camera={{ position: [0, 0, 3.8], fov: 40 }}
+        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        className="h-full w-full"
+      >
+        <NeuralNetworkMesh />
+      </Canvas>
+    </div>
   );
 }

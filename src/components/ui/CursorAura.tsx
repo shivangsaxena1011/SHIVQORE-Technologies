@@ -1,32 +1,48 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 export function CursorAura() {
-  const [pos, setPos] = useState({ x: -500, y: -500 });
+  const auraRef = useRef<HTMLDivElement>(null);
   const { reducedMotion, theme } = useTheme();
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || theme === "light") return;
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    const onMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [reducedMotion]);
+    let rafId = 0;
+    let latestX = -500;
+    let latestY = -500;
 
-  if (reducedMotion || theme === "light" || pos.x < -400) return null;
+    const update = () => {
+      rafId = 0;
+      if (!auraRef.current) return;
+      auraRef.current.style.background = `radial-gradient(480px circle at ${latestX}px ${latestY}px, rgba(37, 200, 245, 0.05), rgba(145, 104, 245, 0.02) 42%, transparent 72%)`;
+    };
+
+    const onMove = (e: MouseEvent) => {
+      latestX = e.clientX;
+      latestY = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [reducedMotion, theme]);
+
+  if (reducedMotion || theme === "light") return null;
 
   return (
     <div
+      ref={auraRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
-      style={{
-        background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(37, 200, 245, 0.055), rgba(145, 104, 245, 0.02) 40%, transparent 72%)`,
-      }}
+      className="pointer-events-none fixed inset-0 z-0"
     />
   );
 }

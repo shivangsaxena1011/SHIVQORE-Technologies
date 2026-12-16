@@ -103,7 +103,7 @@ export function CapabilitiesSection() {
               <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
                 <Link
                   href="/cybersecurity"
-                  className="inline-flex items-center gap-2 font-display text-sm font-semibold text-[#25C8F5] transition-colors hover:text-[#A8F0FF]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#25C8F5]/35 bg-[#25C8F5]/10 px-4 py-2.5 font-display text-sm font-semibold text-[#25C8F5] transition-colors hover:bg-[#25C8F5] hover:text-[#080B16]"
                 >
                   <span>Explore Cybersecurity</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function CapabilitiesSection() {
               <div className="mt-8 border-t border-[var(--border-subtle)] pt-6">
                 <Link
                   href="/ai-research"
-                  className="inline-flex items-center gap-2 font-display text-sm font-semibold text-[#9168F5] transition-colors hover:text-[#A8F0FF]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#9168F5]/35 bg-[#9168F5]/10 px-4 py-2.5 font-display text-sm font-semibold text-[#9168F5] transition-colors hover:bg-[#9168F5] hover:text-[#080B16]"
                 >
                   <span>Explore AI Research</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
